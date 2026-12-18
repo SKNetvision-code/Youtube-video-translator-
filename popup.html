@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Hindi Voice Assistant</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      width: 330px; margin: 0; padding: 18px; color: #202124;
+      background: #fff; font: 14px/1.4 Arial, sans-serif;
+    }
+    h1 { margin: 0 0 4px; font-size: 18px; line-height: 1.25; }
+    .subtitle { margin: 0 0 16px; color: #5f6368; font-size: 12px; }
+    button {
+      width: 100%; border: 0; border-radius: 8px; padding: 11px 12px;
+      cursor: pointer; font: 600 14px Arial, sans-serif;
+    }
+    #toggle { color: #fff; background: #b3261e; }
+    #toggle.stop { background: #137333; }
+    #toggle:disabled { opacity: .6; cursor: wait; }
+    #status {
+      min-height: 38px; margin: 12px 0; padding: 9px 10px; border-radius: 6px;
+      color: #3c4043; background: #f1f3f4; font-size: 12px;
+    }
+    .setting { margin: 13px 0; }
+    .setting label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .setting output { color: #5f6368; font-size: 12px; }
+    input[type="range"] { width: 100%; accent-color: #b3261e; }
+    .check { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; }
+    .check input { margin-top: 2px; accent-color: #b3261e; }
+    .check span { font-size: 12px; }
+    #test {
+      margin-top: 4px; color: #1a73e8; background: #e8f0fe;
+    }
+    .note { margin: 14px 0 0; color: #5f6368; font-size: 11px; }
+    .note strong { color: #3c4043; }
+  </style>
+</head>
+<body>
+  <h1>YouTube Hindi Voice Assistant</h1>
+  <p class="subtitle">English subtitles → Hindi speech</p>
+
+  <button id="toggle" type="button">Start Hindi narration</button>
+  <div id="status" role="status">Open YouTube and turn on English subtitles (CC).</div>
+
+  <div class="setting">
+    <label for="rate">Speech rate <output id="rateValue">1.0×</output></label>
+    <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1">
+  </div>
+  <div class="setting">
+    <label for="volume">Narration volume <output id="volumeValue">100%</output></label>
+    <input id="volume" type="range" min="0" max="1" step="0.05" value="1">
+  </div>
+
+  <label class="check">
+    <input id="autoMute" type="checkbox" checked>
+    <span>Mute YouTube audio while the assistant is on</span>
+  </label>
+  <label class="check">
+    <input id="pauseForTranslation" type="checkbox" checked>
+    <span>Briefly pause if a Hindi translation is still loading</span>
+  </label>
+
+  <button id="test" type="button">Test Hindi voice</button>
+  <p class="note"><strong>Note:</strong> A Hindi voice installed on your computer gives the best pronunciation. Narration follows the video’s playback speed; very late cues are skipped to avoid delayed audio.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
